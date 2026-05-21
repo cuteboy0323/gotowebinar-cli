@@ -32,7 +32,7 @@ jobs:
           fi
         
       - name: Checkout code for release notes
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         
       - name: Extract release notes
         id: release_notes
@@ -83,7 +83,7 @@ jobs:
             binary_name: gotowebinar
             
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@v6
     
     - name: Setup .NET
       uses: actions/setup-dotnet@v5
@@ -148,7 +148,7 @@ jobs:
     # Only publish to NuGet for non-prerelease versions
     if: needs.create-release.outputs.is_prerelease == 'false'
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
       
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
@@ -197,7 +197,7 @@ jobs:
     # Only update manifest for non-prerelease versions
     if: needs.create-release.outputs.is_prerelease == 'false'
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
